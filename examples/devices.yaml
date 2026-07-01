@@ -1,0 +1,235 @@
+- name: R1
+  device_type: cisco_ios
+  hostname: R1
+  mgmt_ip: 192.168.1.101
+  username: admin
+  password: password123
+  enable_secret: password123
+  domain_name: lab.local
+  boot_config: flash:golden.cfg
+
+  loopbacks:
+    - name: Loopback0
+      ip_address: 1.1.1.1/32
+
+  interfaces:
+    - name: Ethernet0/0
+      description: Link to R2
+      ip_address: 10.0.12.1/30
+      shutdown: false
+      ospf:
+        area: 0
+        network_type: point-to-point
+        cost: 10
+
+    - name: Ethernet0/1
+      description: Link to R3
+      ip_address: 10.0.13.1/30
+      shutdown: false
+      ospf:
+        area: 0
+        network_type: point-to-point
+        cost: 10
+
+  ospf:
+    process_id: 1
+    router_id: 1.1.1.1
+    area: 0
+    networks:
+      - 10.0.12.0/30
+      - 10.0.13.0/30
+      - 1.1.1.1/32
+
+  bgp:
+    asn: 65001
+    router_id: 1.1.1.1
+    neighbors:
+      - ip: 2.2.2.2
+        remote_as: 65001
+        update_source: Loopback0
+        next_hop_self: true
+      - ip: 3.3.3.3
+        remote_as: 65001
+        update_source: Loopback0
+        next_hop_self: true
+    networks:
+      - 1.1.1.1/32
+
+  mpls:
+    ldp:
+      enabled: true
+      router_id: Loopback0
+      interfaces:
+        - Ethernet0/0
+        - Ethernet0/1
+
+  vrfs: []
+  vlans: []
+  svi_interfaces: []
+  port_channels: []
+  acls: []
+  nat: {}
+  ipsec: {}
+  static_routes: []
+
+  line_vty:
+    login_local: true
+    transport_input: ssh
+
+
+- name: R2
+  device_type: cisco_ios
+  hostname: R2
+  mgmt_ip: 192.168.1.102
+  username: admin
+  password: password123
+  enable_secret: password123
+  domain_name: lab.local
+  boot_config: flash:golden.cfg
+
+  loopbacks:
+    - name: Loopback0
+      ip_address: 2.2.2.2/32
+
+  interfaces:
+    - name: Ethernet0/0
+      description: Link to R1
+      ip_address: 10.0.12.2/30
+      shutdown: false
+      ospf:
+        area: 0
+        network_type: point-to-point
+        cost: 10
+
+    - name: Ethernet0/1
+      description: Link to R3
+      ip_address: 10.0.23.1/30
+      shutdown: false
+      ospf:
+        area: 0
+        network_type: point-to-point
+        cost: 10
+
+  ospf:
+    process_id: 1
+    router_id: 2.2.2.2
+    area: 0
+    networks:
+      - 10.0.12.0/30
+      - 10.0.23.0/30
+      - 2.2.2.2/32
+
+  bgp:
+    asn: 65001
+    router_id: 2.2.2.2
+    neighbors:
+      - ip: 1.1.1.1
+        remote_as: 65001
+        update_source: Loopback0
+        next_hop_self: true
+      - ip: 3.3.3.3
+        remote_as: 65001
+        update_source: Loopback0
+        next_hop_self: true
+    networks:
+      - 2.2.2.2/32
+
+  mpls:
+    ldp:
+      enabled: true
+      router_id: Loopback0
+      interfaces:
+        - Ethernet0/0
+        - Ethernet0/1
+
+  vrfs: []
+  vlans: []
+  svi_interfaces: []
+  port_channels: []
+  acls: []
+  nat: {}
+  ipsec: {}
+  static_routes: []
+
+  line_vty:
+    login_local: true
+    transport_input: ssh
+
+
+- name: R3
+  device_type: cisco_ios
+  hostname: R3
+  mgmt_ip: 192.168.1.103
+  username: admin
+  password: password123
+  enable_secret: password123
+  domain_name: lab.local
+  boot_config: flash:golden.cfg
+
+  loopbacks:
+    - name: Loopback0
+      ip_address: 3.3.3.3/32
+
+  interfaces:
+    - name: Ethernet0/0
+      description: Link to R1
+      ip_address: 10.0.13.2/30
+      shutdown: false
+      ospf:
+        area: 0
+        network_type: point-to-point
+        cost: 10
+
+    - name: Ethernet0/1
+      description: Link to R2
+      ip_address: 10.0.23.2/30
+      shutdown: false
+      ospf:
+        area: 0
+        network_type: point-to-point
+        cost: 10
+
+  ospf:
+    process_id: 1
+    router_id: 3.3.3.3
+    area: 0
+    networks:
+      - 10.0.13.0/30
+      - 10.0.23.0/30
+      - 3.3.3.3/32
+
+  bgp:
+    asn: 65001
+    router_id: 3.3.3.3
+    neighbors:
+      - ip: 1.1.1.1
+        remote_as: 65001
+        update_source: Loopback0
+        next_hop_self: true
+      - ip: 2.2.2.2
+        remote_as: 65001
+        update_source: Loopback0
+        next_hop_self: true
+    networks:
+      - 3.3.3.3/32
+
+  mpls:
+    ldp:
+      enabled: true
+      router_id: Loopback0
+      interfaces:
+        - Ethernet0/0
+        - Ethernet0/1
+
+  vrfs: []
+  vlans: []
+  svi_interfaces: []
+  port_channels: []
+  acls: []
+  nat: {}
+  ipsec: {}
+  static_routes: []
+
+  line_vty:
+    login_local: true
+    transport_input: ssh
